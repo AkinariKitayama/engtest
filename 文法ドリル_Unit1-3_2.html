@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>型で解く英文法ドリル｜Unit 1–3</title>
+<title>型で解く英文法ドリル｜Unit 1–6</title>
 <style>
   :root{
     --bg:#E9EDE8;
@@ -175,7 +175,7 @@
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Units 1–3 / 品詞・動詞・句動詞</span>
+    <span class="eyebrow">Units 1–6 / 品詞・動詞・句動詞・時制・冠詞</span>
     <h1>型で解く<span class="br">（　）</span>英文法</h1>
     <p class="sub">単語ごとに覚えるのではなく、空所の前後の形から品詞と語形を決める練習。</p>
   </header>
@@ -427,13 +427,253 @@ const BANK = [
  e:"<b>with your hands in your pockets</b>（手をポケットに入れたまま）/ with his legs crossed"},
 {id:"p30",m:"phrasal",q:"条件を表す if 節の中で、未来のことはどう表す？",
  c:["現在形で表す（will は使わない）","will を使う","be going to を使う","過去形で表す"],a:0,
- e:"○If it <b>rains</b> tomorrow, … ／×If it will rain。時を表す when 節も同じ。"}
+ e:"○If it <b>rains</b> tomorrow, … ／×If it will rain。時を表す when 節も同じ。"},
+/* ==================== 時制編（Unit 4・5） ==================== */
+/* --- 時・条件の副詞節 --- */
+{id:"t01",m:"tense",p:"when / until / as soon as ...",q:"時・条件を表す副詞節の中で、未来のことはどう表す？",
+ c:["現在形で表す（will は使わない）","will を使う","be going to を使う","過去形で表す"],a:0,
+ e:"○I'll call you when I <b>get</b> there. ／×when I will get。この単元で最も出題される法則。"},
+{id:"t02",m:"tense",t:"many",q:"「中で未来を現在形にする」接続詞をすべて選べ",
+ c:["when","as soon as","by the time","if","because","although"],a:[0,1,2,3],
+ e:"時・条件を表すもの（when / after / before / until / as soon as / by the time / if / unless / as long as）が対象。because と although は理由・逆接なので対象外。"},
+{id:"t03",m:"tense",p:"by the time you (　　) home",q:"「あなたが家に着くころまでには」の動詞の形は？",
+ c:["get（現在形）","will get","got","will have got"],a:0,
+ e:"by the time も時を表す接続詞。主節は will のまま、副詞節だけ現在形にする。"},
+{id:"t04",m:"tense",q:"未来完了を使いたい内容が、時・条件の副詞節の中にあるときは？",
+ c:["現在完了（または現在形）を使う","そのまま未来完了を使う","過去完了を使う","進行形を使う"],a:0,
+ e:"If I <b>read</b> this book again, I will have read it ten times."},
+
+/* --- 時制の一致 --- */
+{id:"t05",m:"tense",q:"「時制の一致」とはどういうルール？",
+ c:["主節の動詞が過去形なら、従属節の動詞も過去形にそろえる","文の中の動詞をすべて現在形にする","未来のことを現在形で表す","接続詞の後ろを原形にする"],a:0,
+ e:"He <b>said</b> he <b>would</b> call me later.（もとの発言は I will call you later.）"},
+{id:"t06",m:"tense",p:"will → (　　)",q:"時制の一致で will はどう変わる？",
+ c:["would","willed","will have","was will"],a:0,
+ e:"過去から見た未来（future in the past）。「〜だろう」ではなく「〜するつもりだ」の意味のまま。"},
+{id:"t07",m:"tense",p:"may → (　　)",q:"時制の一致で may はどう変わる？",
+ c:["might","mayed","may have","must"],a:0,
+ e:"I <b>thought</b> he <b>might</b> prefer to eat indoors.（マンガの例）can → could も同じ。"},
+{id:"t08",m:"tense",q:"would が「時制の一致」だと判断できる目印は？",
+ c:["主節に said / told / thought などの過去形の伝達動詞がある","if がある","文末に please がある","主語が三人称である"],a:0,
+ e:"仮定法の would（If I had money, I would…）や丁寧な依頼の would とはここで区別する。"},
+
+/* --- 現在時制 --- */
+{id:"t09",m:"tense",q:"数学や科学の事実（一般的真理）はどの時制で書く？",
+ c:["現在時制","過去時制","未来時制","現在完了"],a:0,
+ e:"Three times thirteen <b>equals</b> thirty-nine. / Water <b>boils</b> at 100℃."},
+{id:"t10",m:"tense",t:"many",q:"<b>現在時制</b>がよく伴う語句をすべて選べ",
+ c:["usually","each month","every two years","last Friday","next spring"],a:[0,1,2],
+ e:"現在の習慣を表す語句。last Friday は過去、next spring は未来を伴う。"},
+{id:"t11",m:"tense",t:"many",q:"<b>過去時制</b>がよく伴う語句をすべて選べ",
+ c:["last summer","in 1990","yesterday","next month","each month"],a:[0,1,2],
+ e:"明らかに過去を表す語句。これらは現在完了と一緒に使えない。"},
+
+/* --- 未来 --- */
+{id:"t12",m:"tense",q:"「単純未来」と「意志未来」の違いは？",
+ c:["単純未来＝自分の意志と無関係／意志未来＝〜するつもりだ","単純未来＝短い未来／意志未来＝遠い未来","単純未来＝will／意志未来＝shall","違いはない"],a:0,
+ e:"I <b>will be</b> twenty next year.（単純）／I <b>will</b> never forget your kindness.（意志）"},
+{id:"t13",m:"tense",p:"Shall I ...?",q:"この形が表すのは？",
+ c:["申し出（〜しましょうか）","提案（一緒に〜しませんか）","許可を求める","単純な未来"],a:0,
+ e:"<b>Shall I</b> help you with the dishes?（皿洗いを手伝いましょうか）"},
+{id:"t14",m:"tense",p:"Shall we ...?",q:"この形が表すのは？",
+ c:["提案（一緒に〜しませんか）","申し出（私が〜しましょうか）","義務","過去の習慣"],a:0,
+ e:"<b>Shall we</b> go for a walk?（散歩に行きませんか）＝Let's go for a walk."},
+
+/* --- 進行形 --- */
+{id:"t15",m:"tense",t:"many",q:"<b>現在進行形</b>が表せるものをすべて選べ",
+ c:["今この瞬間に進行中の動作","確定的な未来の予定","一般的真理","過去の習慣"],a:[0,1],
+ e:"The library <b>is hosting</b> an exhibit next month.（確定的な予定）。予定の用法は頻出。"},
+{id:"t16",m:"tense",p:"was / were ＋ (　　)",q:"過去進行形の形は？",
+ c:["-ing（現在分詞）","過去分詞","動詞の原形","to＋原形"],a:0,
+ e:"Ted <b>was washing</b> his car when I called on him.「過去のある時点で進行中だった動作」。"},
+{id:"t17",m:"tense",p:"will be ＋ (　　)",q:"未来進行形の形は？",
+ c:["-ing（現在分詞）","過去分詞","動詞の原形","have＋過去分詞"],a:0,
+ e:"She <b>will be flying</b> over the Pacific about this time tomorrow.「未来のある時点で進行中」。"},
+{id:"t18",m:"tense",q:"日本語の「〜していたとき」と「すでに〜していた」は、それぞれどの形？",
+ c:["〜していたとき＝過去進行形／すでに〜していた＝過去完了","どちらも過去完了","どちらも過去進行形","〜していたとき＝過去完了／すでに〜していた＝過去進行形"],a:0,
+ e:"同時なら進行形、それより前なら完了形。I broke my leg while I <b>was playing</b> baseball."},
+{id:"t19",m:"tense",p:"be ＋ being ＋ 過去分詞",q:"この形が表すのは？",
+ c:["受動態の進行形（〜されている最中だ）","未来完了","過去完了進行形","使役"],a:0,
+ e:"the elevators <b>are being fixed</b>（修理されている最中）。「される側」＋「今その最中」の組み合わせ。"},
+
+/* --- 進行形にできない動詞 --- */
+{id:"t20",m:"tense",q:"進行形にできない動詞はどんな動詞？",
+ c:["状態や心理を表す動詞","動作を表す動詞","他動詞","不規則動詞"],a:0,
+ e:"like, know, belong, resemble, have（持つ）など。×I am liking / ×I am belonging"},
+{id:"t21",m:"tense",t:"many",q:"<b>進行形にできない</b>動詞をすべて選べ",
+ c:["like","belong","know","run","read"],a:[0,1,2],
+ e:"run / read は動作なので進行形にできる。なお have は「食べる・過ごす」の意味なら進行形可（I'm having lunch）。"},
+
+/* --- 完了形 --- */
+{id:"t22",m:"tense",q:"現在完了形が基準にしている時点は？",
+ c:["今（現在）","過去のある時点","未来のある時点","文脈による"],a:0,
+ e:"完了・結果・経験・継続。現在に意識が向いている形。"},
+{id:"t23",m:"tense",t:"many",q:"<b>現在完了形と一緒に使えない</b>語句をすべて選べ",
+ c:["when","yesterday","last week","for ten years","since 2010"],a:[0,1,2],
+ e:"明らかに過去を表す語句や when とは併用不可。×When have you heard the news? → ○When <b>did</b> you <b>hear</b>…"},
+{id:"t24",m:"tense",p:"had ＋ 過去分詞",q:"過去完了形が基準にしている時点は？",
+ c:["過去のある時点","今","未来のある時点","話し手の生まれた時"],a:0,
+ e:"Our village <b>had been</b> quiet until the highway <b>was</b> built.（was built より前）"},
+{id:"t25",m:"tense",p:"will have ＋ 過去分詞",q:"未来完了形が表すのは？",
+ c:["未来のある時点までの完了・経験・継続","今までの継続","過去のある時点までの完了","単なる予定"],a:0,
+ e:"By next April, we <b>will have lived</b> here for ten years."},
+{id:"t26",m:"tense",q:"日本語の「〜したことになります」に対応する時制は？",
+ c:["未来完了形","現在完了形","過去完了形","未来進行形"],a:0,
+ e:"未来のある時点を基準に「その時までに〜し終えている」。基準時（by next April など）を探すのがコツ。"},
+{id:"t27",m:"tense",q:"時制を決めるときの手順として最も有効なのは？",
+ c:["日本語の「〜している/〜したことになる」＋基準時を表す語句を探す","動詞の意味から考える","文の長さで決める","主語の人称で決める"],a:0,
+ e:"①「〜している」→進行形／「〜したことになる」→完了形 ②基準時（now / last week / by next April / this time tomorrow）で現在・過去・未来を決める。"},
+{id:"t28",m:"tense",q:"選択肢に動詞の原形（be, go など）が混ざっているとき、注意すべきことは？",
+ c:["助動詞がなければ原形は述語になれない","原形はいつでも使える","原形は受動態専用である","原形は主語の後ろに置けない"],a:0,
+ e:"×As long as the matter <b>be</b> stored… → ○<b>is</b> stored。時制を持たせるのを忘れない。"},
+
+/* ==================== 冠詞編（Unit 6） ==================== */
+{id:"a01",m:"article",t:"many",q:"<b>数えられる名詞</b>の特徴をすべて選べ",
+ c:["a / an がつけられる","複数形がある","many や few がつけられる","a small amount of がつく"],a:[0,1,2],
+ e:"a small amount of（少量の）は数えられない名詞につく量の表現。"},
+{id:"a02",m:"article",t:"many",q:"<b>数えられない名詞</b>の特徴をすべて選べ",
+ c:["原則として複数形にできない","a / an の次に置けない","数詞を直接つけられない","many がつけられる"],a:[0,1,2],
+ e:"many は数えられる名詞用。数えられない名詞には much / little / a small amount of を使う。"},
+{id:"a03",m:"article",t:"many",q:"<b>数えられない名詞</b>をすべて選べ",
+ c:["happiness","contentment","information","animal","cloud"],a:[0,1,2],
+ e:"抽象名詞は不可算。<b>-ness / -ment</b> は不可算になりやすい語尾。"},
+{id:"a04",m:"article",q:"-ness / -ment で終わる名詞の多くは？",
+ c:["数えられない名詞（不可算）","数えられる名詞","形容詞","副詞"],a:0,
+ e:"happiness, kindness, contentment, equipment。a もつかず複数形にもならない。"},
+{id:"a05",m:"article",q:"不定冠詞 a は、もともとどの語からできた？",
+ c:["one","and","at","the"],a:0,
+ e:"だから「1つの」という意味が残る。There was not <b>a</b> cloud in the sky.（雲1つない）"},
+{id:"a06",m:"article",t:"many",q:"a / an が表せる意味をすべて選べ",
+ c:["1つの","ある（＝certain）","いくらかの（＝some）","〜につき（＝per）","唯一の"],a:[0,1,2,3],
+ e:"three times <b>a</b> day（1日につき3回）、once <b>a</b> week。per の用法が頻出。"},
+{id:"a07",m:"article",p:"(　　) hour",q:"a と an、どちらを使う？",
+ c:["an（発音が母音で始まるため）","a（つづりが子音で始まるため）","どちらでもよい","the を使う"],a:0,
+ e:"つづりではなく<b>発音</b>で決まる。an hour / an honest man ／ a university（ju- は子音）"},
+{id:"a08",m:"article",t:"many",q:"<b>the</b> を使う場面をすべて選べ",
+ c:["世界に1つしかないと考えられるもの","形容詞の最上級","単位を表すとき〈by the ＋単位〉","動作の対象となる体の一部","交通手段〈by ＋手段〉"],a:[0,1,2,3],
+ e:"by bus / by email など交通・通信手段は<b>無冠詞</b>。"},
+{id:"a09",m:"article",p:"paid (　　) hour",q:"「時間単位で支払われる」の形は？",
+ c:["by the hour","by an hour","by hour","for an hour"],a:0,
+ e:"〈<b>by the ＋ 単位</b>〉＝「〜単位で」。by the day / by the dozen / by the kilo"},
+{id:"a10",m:"article",p:"three times (　　) day",q:"「1日に3回」の形は？",
+ c:["a day","the day","day","in day"],a:0,
+ e:"〈<b>a ＋ 単位</b>〉＝「〜につき」。by the hour（単位で）との対比が最頻出。"},
+{id:"a11",m:"article",q:"「〜につき」と「〜単位で」の使い分けは？",
+ c:["〜につき＝a＋単位／〜単位で＝by the＋単位","逆","どちらも a＋単位","どちらも by the＋単位"],a:0,
+ e:"three times <b>a</b> day（頻度）／paid <b>by the</b> hour（計算基準）"},
+{id:"a12",m:"article",p:"patted me (　　) back",q:"「私の背中をたたいた」の形は？",
+ c:["on the back","on my back","my back","in a back"],a:0,
+ e:"〈動詞＋<b>人</b>＋on[in, by] <b>the</b>＋体の部分〉。所有格ではなく the を使う。"},
+{id:"a13",m:"article",t:"many",q:"体の部分を表すときの形として正しいものをすべて選べ",
+ c:["hit 人 on the head","catch 人 by the arm","look 人 in the eye","hit 人's head"],a:[0,1,2],
+ e:"まず人を目的語にして、次に〈前置詞＋the＋部位〉を置くのが英語の語順。"},
+{id:"a14",m:"article",t:"many",q:"<b>無冠詞</b>になる場面をすべて選べ",
+ c:["官職・家族関係が補語のとき","季節・食事・スポーツ名","交通・通信手段〈by ＋手段〉","2つの名詞が対句のとき","形容詞の最上級"],a:[0,1,2,3],
+ e:"最上級には the が必要。無冠詞になるのはそれ以外の4つ。"},
+{id:"a15",m:"article",p:"elected (　　) captain",q:"「キャプテンに選ばれた」の形は？",
+ c:["elected captain（無冠詞）","elected a captain","elected the captain","elected to captain"],a:0,
+ e:"<b>官職・役職が補語</b>のときは無冠詞。became president / was appointed manager も同じ。"},
+{id:"a16",m:"article",p:"come to school (　　)",q:"「バスで通学する」の形は？",
+ c:["by bus","by a bus","by the bus","with a bus"],a:0,
+ e:"〈by ＋ 交通・通信手段〉は<b>無冠詞</b>。by train / by car / by email"},
+{id:"a17",m:"article",p:"will take (　　)",q:"「行われる」の形は？",
+ c:["take place（無冠詞）","take a place","take the place","take places"],a:0,
+ e:"<b>慣用表現</b>なので無冠詞。The ceremony will <b>take place</b> outdoors."},
+{id:"a18",m:"article",q:"face to face / from head to toe が無冠詞なのはなぜ？",
+ c:["2つの名詞が対句になっているから","短い語だから","前置詞があるから","複数形だから","抽象名詞だから"],a:0,
+ e:"hand in hand / side by side / from door to door も同じ。"},
+{id:"a19",m:"article",q:"watch TV / go to school が無冠詞なのはなぜ？",
+ c:["抽象的な目的や機能を表しているから","固有名詞だから","数えられない名詞だから","慣用的に省略されただけ"],a:0,
+ e:"go to school は「授業を受けに行く」という機能。建物を指すなら go to the school。"},
+{id:"a20",m:"article",q:"「犬は忠実な動物だ」と一般論で言うとき、最も自然な形は？",
+ c:["Dogs are faithful animals.","Dog is faithful animal.","A dogs are a faithful animal.","The dog are faithful animal."],a:0,
+ e:"数えられる名詞で「一般」を表すときは<b>無冠詞の複数形</b>が最も自然。A dog is a faithful animal. も可。"},
+{id:"a21",m:"article",p:"consist (　　)",q:"「幸福は満足にある」＝Happiness consists (　) contentment.",
+ c:["in","of","with","for"],a:0,
+ e:"consist <b>in</b>＝〜にある（本質）／consist <b>of</b>＝〜から成る（構成）。前置詞で意味が変わる。"},
+{id:"a22",m:"article",q:"冠詞を判断するときの手順として最も有効なのは？",
+ c:["数えられるか→特定か→無冠詞の型に当てはまるか、の順で見る","意味から感覚で決める","名詞の長さで決める","前置詞の種類で決める"],a:0,
+ e:"①可算/不可算 ②特定なら the ③官職・季節・交通手段・対句・慣用表現なら無冠詞。"},
+
+/* ==================== 句動詞・表現編の追加（Unit 4–6） ==================== */
+/* --- 型（前置詞・語形） --- */
+{id:"p40",m:"phrasal",p:"provide A (　　) B",q:"「AにBを提供する」の空所は？",
+ c:["with","to","for","of"],a:0,
+ e:"provide <b>consumers with</b> information（人 with 物）。to型なら語順が逆：provide information <b>to</b> consumers"},
+{id:"p41",m:"phrasal",p:"change A (　　) B",q:"「AをBに変える」の空所は？",
+ c:["into","to","for","with"],a:0,
+ e:"The magician changed the paper <b>into</b> money."},
+{id:"p42",m:"phrasal",p:"donate A (　　) B",q:"「AをBに寄付する」の空所は？",
+ c:["to","for","with","into"],a:0,
+ e:"I donated money <b>to</b> the refugee fund."},
+{id:"p43",m:"phrasal",p:"help A (　　)",q:"「Aが〜するのを手伝う」— A の後ろの動詞の形は？",
+ c:["動詞の原形","to＋原形","動名詞(-ing)","過去分詞"],a:0,
+ e:"He helped his nephew <b>get</b> a job.（help A to do も可だが現代英語では to なしが普通）"},
+{id:"p44",m:"phrasal",p:"finish (　　)",q:"finish の後ろに置く動詞の形は？",
+ c:["動名詞(-ing)","to＋原形","動詞の原形","過去分詞"],a:0,
+ e:"after you've <b>finished reading</b> it（×finish to read）"},
+{id:"p45",m:"phrasal",p:"plan (　　) go",q:"「〜する予定である」の空所は？",
+ c:["to","for","on","―（不要）"],a:0,
+ e:"plan <b>to</b> do。I'm <b>planning to</b> go there tomorrow.（進行形で確定的な予定）"},
+{id:"p46",m:"phrasal",p:"prefer A (　　) B",q:"「BよりAの方を好む」の空所は？",
+ c:["to","than","rather","from"],a:0,
+ e:"この to は<b>前置詞</b>なので後ろは動名詞。I prefer talking face to face <b>to</b> talking on the phone."},
+{id:"p47",m:"phrasal",q:"prefer を to不定詞で使うとき、「〜より」はどう表す？",
+ c:["rather than","to","than","more than"],a:0,
+ e:"I prefer <b>to</b> live in a big city <b>rather than</b> in the country.（A to B とは型が違う）"},
+{id:"p48",m:"phrasal",p:"be supposed (　　) do",q:"「〜することになっている」の空所は？",
+ c:["to","for","with","―（不要）"],a:0,
+ e:"I'm <b>supposed to</b> eat at the same table with a dog?（義務・予定。驚きの口調にも使う）"},
+{id:"p49",m:"phrasal",p:"begin (　　) rain",q:"「雨が降り始める」の空所は？",
+ c:["to","―（不要）","for","of"],a:0,
+ e:"begin <b>to</b> do。It began <b>to rain</b> very hard.（rain は動詞。rainy は形容詞なので不可）"},
+{id:"p50",m:"phrasal",q:"「〜と書いてある」を表す say that の主語になれるのは？",
+ c:["新聞・看板・手紙などの「物」も主語にできる","人だけ","動物も含む生き物だけ","主語は省略される"],a:0,
+ e:"<b>The paper says that</b> there was a flood in Italy.（新聞に出ている）"},
+{id:"p51",m:"phrasal",q:"「イタリアで洪水があった」の英語として正しいのは？",
+ c:["there was a flood in Italy","it was flood in Italy","there had flood in Italy","it was a flood of Italy"],a:0,
+ e:"「〜があった」は<b>There was ...</b>。a を落とさない。"},
+
+/* --- 日本語→英語（記述） --- */
+{id:"p52",m:"phrasal",t:"type",jp:"Aの初めに",ans:["at the beginning of"],
+ e:"She left for Canada <b>at the beginning of</b> April。<b>the</b> を落とさない。反対は at the end of A。"},
+{id:"p53",m:"phrasal",t:"type",jp:"…するとすぐに",ans:["as soon as"],
+ e:"接続詞なので後ろは文。中の動詞は<b>未来でも現在形</b>：as soon as a table <b>is</b> available"},
+{id:"p54",m:"phrasal",t:"type",jp:"…さえすれば、…する限り",ans:["as long as"],
+ e:"Any kind of drink will do <b>as long as</b> it is cold. 中の動詞は現在形。"},
+{id:"p55",m:"phrasal",t:"type",jp:"…するころまでには",ans:["by the time"],
+ e:"Dinner will be ready <b>by the time</b> you <b>get</b> home.（副詞節は現在形／home は副詞なので前置詞不要）"},
+{id:"p56",m:"phrasal",t:"type",jp:"～で苦労する、～がうまくいかない",ans:["have trouble with"],
+ e:"I'm <b>having trouble with</b> the first sentence.（have だが進行形にできる用法）"},
+{id:"p57",m:"phrasal",t:"type",jp:"（戦争・火事などが）起こる、勃発する",ans:["break out"],
+ e:"The Gulf War <b>broke out</b> in 1990. break down（故障する）と区別。"},
+{id:"p58",m:"phrasal",t:"type",jp:"～を訪ねる",ans:["call on"],
+ e:"Ted was washing his car when I <b>called on</b> him. call（電話する）と区別。"},
+{id:"p59",m:"phrasal",t:"type",jp:"～を中止する",ans:["call off"],
+ e:"we <b>called off</b> the picnic。〈動詞＋副詞〉型なので called the picnic off も可。"},
+{id:"p60",m:"phrasal",t:"type",jp:"眠りに落ちる、寝入る",ans:["fall asleep"],
+ e:"I had not read a few pages before I <b>fell asleep</b>.（数ページも読まないうちに眠ってしまった）"},
+{id:"p61",m:"phrasal",t:"type",jp:"Aへ向けて出発する",ans:["leave for"],
+ e:"She <b>left for</b> Canada。leave A（Aを去る）と区別。"},
+{id:"p62",m:"phrasal",t:"type",jp:"旅行に出かける",ans:["go on a trip"],
+ e:"My parents are <b>going on a trip</b> to the west coast。<b>a</b> を落とさない。"},
+{id:"p63",m:"phrasal",t:"type",jp:"行われる、開催される",ans:["take place"],
+ e:"The opening ceremony will <b>take place</b> outdoors。慣用表現なので無冠詞。"},
+{id:"p64",m:"phrasal",t:"type",jp:"面と向かって",ans:["face to face"],
+ e:"2つの名詞が対句なので無冠詞。from head to toe / hand in hand も同じ。"},
+{id:"p65",m:"phrasal",t:"type",jp:"少なくとも（＋数詞）",ans:["at least"],
+ e:"master <b>at least</b> one foreign language。副詞は修飾したい語の直前に置く。"},
+{id:"p66",m:"phrasal",t:"type",jp:"～から成る（構成される）",ans:["consist of"],
+ e:"The team <b>consists of</b> ten members。consist in（本質が～にある）と区別。"}
+
 ];
 
 const MODES=[
- {k:"rule",   n:"法則編 ｜ 品詞は位置で決まる", d:"空所の前後の形と語尾から品詞を決める練習。単語ではなく法則を問います。"},
- {k:"verb",   n:"動詞編 ｜ 自動詞・他動詞", d:"前置詞が要るか要らないか。③④リストと時・場所の前置詞。"},
- {k:"phrasal",n:"句動詞編 ｜ 意味と形", d:"句動詞・重要表現の単語テスト。分離のルールも含みます。"},
+ {k:"rule",   n:"法則編 ｜ 品詞は位置で決まる", d:"空所の前後の形と語尾から品詞を決める練習。単語ではなく法則を問います。［Unit 1］"},
+ {k:"verb",   n:"動詞編 ｜ 自動詞・他動詞", d:"前置詞が要るか要らないか。③④リストと時・場所の前置詞。［Unit 2］"},
+ {k:"phrasal",n:"句動詞・表現編 ｜ 意味と形", d:"句動詞と重要表現。意味は日本語→英語の記述式で出します。［Unit 3–6］"},
+ {k:"tense",  n:"時制編 ｜ 現在・過去・未来と完了", d:"時制の使い分け、副詞節の中の時制、進行形と完了形。［Unit 4–5］"},
+ {k:"article",n:"冠詞編 ｜ 数えられる名詞と冠詞", d:"a / the / 無冠詞の使い分け。可算・不可算の判定も。［Unit 6］"},
  {k:"all",    n:"総合ランダム", d:"全範囲からシャッフル。テスト前の総仕上げに。"}
 ];
 
@@ -475,7 +715,7 @@ function render(){
         <h2>苦手だけ復習</h2><p>これまでに間違えた問題だけを出題します。</p>
         <span class="meta"><span class="pill hot">${weakN} 問</span></span></button>`:''}
     </div>`;
-  foot.innerHTML=`出典：ワーク Unit 1–3 の GRAMMAR AND USAGE TO REMEMBER${weakN?` ／ <a href="#" id="clr" style="color:inherit">記録を消す</a>`:''}`;
+  foot.innerHTML=`出典：ワーク Unit 1–6 の GRAMMAR AND USAGE TO REMEMBER${weakN?` ／ <a href="#" id="clr" style="color:inherit">記録を消す</a>`:''}`;
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
   const c=document.getElementById('clr');
   if(c)c.onclick=e=>{e.preventDefault();stats={best:{},weak:[]};saveStats();render();};
