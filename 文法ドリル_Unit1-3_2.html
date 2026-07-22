@@ -1,0 +1,656 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>型で解く英文法ドリル｜Unit 1–3</title>
+<style>
+  :root{
+    --bg:#E9EDE8;
+    --grid:#D6DDD5;
+    --paper:#FCFDFB;
+    --ink:#111A15;
+    --ink-soft:#5C6B63;
+    --rule:#C6D0C7;
+    --maru:#1B6B4C;
+    --batsu:#B0342A;
+    --gold:#B08528;
+    --r:3px;
+    --fen:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --fjp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,system-ui,sans-serif;
+    --fmo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:28px 28px;
+    color:var(--ink);
+    font-family:var(--fjp);
+    font-size:15px;
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:20px 16px 72px}
+
+  /* ── header ── */
+  header{margin:12px 0 26px}
+  .eyebrow{
+    font-family:var(--fmo);font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  h1{
+    font-family:var(--fen);font-weight:600;font-size:30px;line-height:1.2;
+    margin:6px 0 8px;letter-spacing:-.01em;
+  }
+  h1 .br{color:var(--gold)}
+  .sub{color:var(--ink-soft);font-size:13px;margin:0}
+
+  /* ── cards ── */
+  .menu{display:grid;gap:10px;margin-top:22px}
+  .card{
+    display:block;width:100%;text-align:left;cursor:pointer;
+    background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
+    padding:16px 18px;font:inherit;color:inherit;
+    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px rgba(17,26,21,.09);border-color:var(--ink-soft)}
+  .card:focus-visible,button:focus-visible,.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .card h2{font-size:16px;margin:0 0 3px;font-weight:700;letter-spacing:.01em}
+  .card p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+  .card .meta{
+    font-family:var(--fmo);font-size:10.5px;color:var(--ink-soft);
+    margin-top:9px;display:flex;gap:12px;flex-wrap:wrap;align-items:center
+  }
+  .pill{border:1px solid var(--rule);border-radius:99px;padding:1px 8px}
+  .pill.hot{border-color:var(--batsu);color:var(--batsu)}
+
+  /* ── signature: the slot ── */
+  .strip{
+    background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--ink);
+    border-radius:var(--r);padding:18px 16px;margin:0 0 18px;
+    font-family:var(--fen);font-size:19px;line-height:1.6;
+  }
+  .strip .lbl{
+    display:block;font-family:var(--fmo);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px
+  }
+  .slot{
+    display:inline-block;min-width:104px;text-align:center;
+    border-bottom:1.5px solid var(--ink);margin:0 3px;padding:0 6px;
+    font-family:var(--fmo);font-size:15px;position:relative;top:-2px;
+  }
+  .slot.blank::after{content:"";display:inline-block;width:1px;height:15px;
+    background:var(--ink);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+  .slot.filled{color:var(--maru);font-weight:700}
+  .slot.filled.bad{color:var(--batsu);text-decoration:line-through}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ── question ── */
+  .qbar{
+    display:flex;align-items:center;gap:10px;margin-bottom:16px;
+    font-family:var(--fmo);font-size:11px;color:var(--ink-soft)
+  }
+  .track{flex:1;height:3px;background:var(--rule);border-radius:99px;overflow:hidden}
+  .fill{height:100%;background:var(--ink);width:0;transition:width .3s ease}
+  .qtext{font-size:16px;font-weight:700;margin:0 0 14px;line-height:1.6}
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:-8px 0 14px}
+
+  .opts{display:grid;gap:8px}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+    background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
+    padding:12px 14px;font:inherit;color:inherit;cursor:pointer;line-height:1.6;
+    transition:border-color .12s ease,background .12s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--ink-soft)}
+  .opt:disabled{cursor:default}
+  .key{
+    flex:none;font-family:var(--fmo);font-size:11px;color:var(--ink-soft);
+    border:1px solid var(--rule);border-radius:2px;width:19px;height:19px;
+    display:grid;place-items:center;margin-top:2px
+  }
+  .opt.sel{border-color:var(--ink);background:#F1F4F0}
+  .opt.sel .key{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .opt.ok{border-color:var(--maru);background:#EAF3EE}
+  .opt.ok .key{border-color:var(--maru);background:var(--maru);color:#fff}
+  .opt.ng{border-color:var(--batsu);background:#F8EDEB}
+  .opt.ng .key{border-color:var(--batsu);background:var(--batsu);color:#fff}
+  .opt .en{font-family:var(--fen);font-size:16px}
+
+  /* ── feedback: red-pen correction ── */
+  .tinput{
+    width:100%;font-family:var(--fmo);font-size:17px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
+    padding:13px 14px;outline:none
+  }
+  .tinput:focus{border-color:var(--ink);box-shadow:0 0 0 2px rgba(176,133,40,.25)}
+  .tinput.ok{border-color:var(--maru);background:#EAF3EE;color:var(--maru);font-weight:700}
+  .tinput.ng{border-color:var(--batsu);background:#F8EDEB;color:var(--batsu);text-decoration:line-through}
+  .strip.jp{font-family:var(--fjp);font-size:20px;font-weight:700}
+  .fb{margin-top:16px;border-top:1px dashed var(--rule);padding-top:14px}
+  .verdict{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:8px}
+  .mark{
+    font-family:var(--fmo);width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;font-size:14px;border:1.5px solid
+  }
+  .ok .mark{color:var(--maru);border-color:var(--maru)}
+  .ng .mark{color:var(--batsu);border-color:var(--batsu)}
+  .ok{color:var(--maru)} .ng{color:var(--batsu)}
+  .correction{
+    font-family:var(--fen);font-size:15px;color:var(--batsu);
+    border-left:2px solid var(--batsu);padding-left:10px;margin:0 0 10px
+  }
+  .exp{font-size:13.5px;color:var(--ink);margin:0}
+  .exp code{font-family:var(--fmo);font-size:12.5px;background:#E3E8E2;padding:1px 5px;border-radius:2px}
+
+  /* ── buttons ── */
+  .row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  button.btn{
+    font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    border-radius:var(--r);padding:10px 20px;transition:opacity .12s
+  }
+  button.btn:hover{opacity:.85}
+  button.btn.ghost{background:transparent;color:var(--ink)}
+  button.btn:disabled{opacity:.35;cursor:default}
+
+  /* ── result ── */
+  .score{font-family:var(--fen);font-size:52px;line-height:1;margin:0}
+  .score small{font-size:18px;color:var(--ink-soft)}
+  .verdictline{font-size:14px;color:var(--ink-soft);margin:6px 0 0}
+  .missed{margin-top:24px}
+  .missed h3{font-size:13px;font-family:var(--fmo);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:400;margin:0 0 10px}
+  .miss{
+    background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--batsu);
+    border-radius:var(--r);padding:12px 14px;margin-bottom:8px;font-size:13px
+  }
+  .miss .qq{font-weight:700;margin-bottom:4px}
+  .miss .aa{font-family:var(--fen);color:var(--maru);font-size:14px}
+  footer{margin-top:34px;font-size:11.5px;color:var(--ink-soft);font-family:var(--fmo)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:420px){h1{font-size:25px}.strip{font-size:17px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Units 1–3 / 品詞・動詞・句動詞</span>
+    <h1>型で解く<span class="br">（　）</span>英文法</h1>
+    <p class="sub">単語ごとに覚えるのではなく、空所の前後の形から品詞と語形を決める練習。</p>
+  </header>
+  <main id="app"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ============ 問題バンク ============
+   m: rule / verb / phrasal
+   t: 'one' 単一選択 | 'many' 複数選択
+   p: 型（パターン表示）, s: 例文表示
+   q: 設問, c: 選択肢, a: 正解, e: 解説
+=================================== */
+const BANK = [
+/* ---------- 法則編：位置ルール ---------- */
+{id:"r01",m:"rule",p:"the (&nbsp;&nbsp;&nbsp;&nbsp;) of ...",q:"この位置に入る品詞は？",
+ c:["名詞","形容詞","副詞","動詞"],a:0,
+ e:"<b>冠詞と前置詞にはさまれた位置は名詞</b>。例: From the <b>condition</b> of the car / the <b>size</b> of the earth"},
+{id:"r02",m:"rule",p:"his (&nbsp;&nbsp;&nbsp;&nbsp;) decision",q:"この位置に入る品詞は？",
+ c:["形容詞","名詞","副詞","動詞"],a:0,
+ e:"<b>所有格（や冠詞）と名詞の間は形容詞</b>。例: his <b>final</b> decision / the <b>historic</b> center。後ろに名詞があるからといって動詞を入れない。"},
+{id:"r03",m:"rule",p:"is (&nbsp;&nbsp;&nbsp;&nbsp;) used",q:"be動詞と過去分詞の間に入る品詞は？",
+ c:["副詞","名詞","形容詞","動詞"],a:0,
+ e:"<b>be ＋（　）＋ 過去分詞 の間は副詞</b>。例: is <b>frequently</b> used / is <b>carefully</b> checked。受動態はひとカタマリなので名詞は割り込めない。"},
+{id:"r04",m:"rule",p:"very (&nbsp;&nbsp;&nbsp;&nbsp;)",q:"very / so / too の直後に置けるのは？",
+ c:["形容詞・副詞","名詞","動詞の原形","主語＋動詞"],a:0,
+ e:"very は<b>形容詞と副詞しか修飾できない</b>。名詞との2択で迷ったらこれで切る。例: very <b>agreeable</b>（○）/ very agreement（×）"},
+{id:"r05",m:"rule",p:"in (&nbsp;&nbsp;&nbsp;&nbsp;)",q:"前置詞の直後に置けるのは？",
+ c:["名詞・動名詞(-ing)","動詞の原形","主語＋動詞","過去分詞"],a:0,
+ e:"<b>前置詞の後ろは名詞か動名詞</b>。例: interested in <b>supporting</b> / without <b>saying</b> / after <b>having</b> lived"},
+{id:"r06",m:"rule",p:"should (&nbsp;&nbsp;&nbsp;&nbsp;)",q:"助動詞の直後に置く形は？",
+ c:["動詞の原形","動名詞(-ing)","to＋原形","過去分詞"],a:0,
+ e:"<b>助動詞＋動詞の原形</b>。例: must <b>be</b> equipped / should <b>attend</b> / will <b>have</b> to save"},
+{id:"r07",m:"rule",p:"A and (&nbsp;&nbsp;&nbsp;&nbsp;)",q:"and で結ばれた2つの語句の品詞の関係は？",
+ c:["必ず同じ品詞","必ず違う品詞","関係ない","名詞に固定される"],a:0,
+ e:"<b>等位接続詞 and / or / but の前後は同じ形</b>。例: make <b>reservations</b> and <b>payments</b>（どちらも名詞）。選択肢を切る強力な武器。"},
+{id:"r08",m:"rule",p:"the (&nbsp;&nbsp;&nbsp;&nbsp;) center",q:"the と名詞の間に入る品詞は？",
+ c:["形容詞","名詞","副詞","前置詞"],a:0,
+ e:"r02 と同じ枠。例: the <b>historic</b> center of Cordoba。「地区」に当たる語は center がすでに担当している。"},
+{id:"r09",m:"rule",p:"(&nbsp;&nbsp;&nbsp;&nbsp;) is important.",q:"文頭の主語の位置に「動詞的な語」を置くときの形は？",
+ c:["動名詞(-ing) または to不定詞","動詞の原形","過去形","過去分詞"],a:0,
+ e:"主語になれるのは名詞相当のもの。例: <b>Making</b> good use of your dictionary <b>is</b> important. 動名詞主語は単数扱い。"},
+{id:"r10",m:"rule",q:"文にすでに述語動詞がある。もう一つ動詞的な語を加えるときの形は？",
+ c:["to不定詞・分詞・動名詞（述語になれない形）","過去形","助動詞＋原形","三人称単数現在形"],a:0,
+ e:"1つの節に述語動詞は1つ。例: The car <b>equipped</b> with airbags <b>is</b> safe.（is が述語、equipped は修飾）"},
+
+/* ---------- 法則編：語尾 ---------- */
+{id:"r11",m:"rule",q:"-tion / -cy / -ance で終わる語の品詞は？",
+ c:["名詞","形容詞","副詞","動詞"],a:0,
+ e:"名詞語尾。condition, accuracy, importance, reservation, independence。<b>accuracy は名詞</b>（accurate が形容詞）。"},
+{id:"r12",m:"rule",q:"-al / -ic で終わる語の品詞は？",
+ c:["形容詞","名詞","副詞","動詞"],a:0,
+ e:"形容詞語尾。conditional, economic, historic, national。"},
+{id:"r13",m:"rule",q:"-able で終わる語の品詞は？",
+ c:["形容詞","名詞","副詞","動詞"],a:0,
+ e:"形容詞語尾。agreeable, comfortable, usable。very の直後に置けるのはこれ。"},
+{id:"r14",m:"rule",q:"-ly で終わる語の品詞は？（原則）",
+ c:["副詞","形容詞","名詞","動詞"],a:0,
+ e:"副詞語尾。slowly, surely, frequently, regularly。※friendly / lovely など形容詞の例外もある。"},
+{id:"r15",m:"rule",t:"many",q:"<b>名詞</b>を作る語尾をすべて選べ",
+ c:["-tion","-cy","-ance","-able","-ic","-ly"],a:[0,1,2],
+ e:"名詞＝-tion / -cy / -ance(-ence)。-able と -ic は形容詞、-ly は副詞。"},
+
+/* ---------- 法則編：品詞の働き ---------- */
+{id:"r16",m:"rule",t:"many",q:"<b>副詞</b>が修飾できるものをすべて選べ",
+ c:["動詞","形容詞","他の副詞","名詞"],a:[0,1,2],
+ e:"副詞は名詞以外を修飾する。<b>名詞を修飾するのは形容詞</b>。exercise <b>regularly</b>（動詞）/ <b>very</b> good（形容詞）"},
+{id:"r17",m:"rule",q:"形容詞が修飾するのは？",
+ c:["名詞","動詞","副詞","文全体"],a:0,
+ e:"形容詞→名詞、副詞→動詞・形容詞・副詞。この対応で B-2（exercise regularly）のような問題が解ける。"},
+{id:"r18",m:"rule",t:"many",q:"<b>述語動詞になれる</b>形をすべて選べ",
+ c:["時制をもつ形（runs / ran）","助動詞＋原形（can run）","be＋分詞（is running / is done）","have＋過去分詞（has run）","to＋原形（to run）","単独の分詞（running / done）"],a:[0,1,2,3],
+ e:"述語になれるのはこの4パターンだけ。<b>to＋原形</b>と<b>単独の分詞</b>はなれない。長文で「本当の動詞」を見抜く道具。"},
+{id:"r19",m:"rule",q:"almost の品詞と使い方として正しいのは？",
+ c:["副詞。名詞を直接修飾できない（almost all ＋名詞 なら可）","形容詞。名詞を直接修飾できる","名詞。主語になれる","前置詞。後ろに名詞が来る"],a:0,
+ e:"×almost English words → ○<b>many</b> English words / ○<b>almost all</b> English words"},
+
+/* ---------- 法則編：前置詞 vs 接続詞 ---------- */
+{id:"r20",m:"rule",p:"after ＋ 主語＋動詞",q:"このときの after の品詞は？",
+ c:["接続詞","前置詞","副詞","形容詞"],a:0,
+ e:"<b>後ろが文なら接続詞</b>。例: after <b>he moved</b> to the suburbs"},
+{id:"r21",m:"rule",p:"after ＋ 名詞",q:"このときの after の品詞は？",
+ c:["前置詞","接続詞","副詞","動詞"],a:0,
+ e:"<b>後ろが名詞なら前置詞</b>。例: after <b>takeoff</b>。前置詞なら動詞は -ing にする → after <b>having lived</b>"},
+{id:"r22",m:"rule",q:"during と while の違いは？",
+ c:["during＝前置詞（後ろは名詞）／while＝接続詞（後ろは文）","during＝接続詞／while＝前置詞","どちらも前置詞","どちらも接続詞"],a:0,
+ e:"×during I was sleeping → ○while I was sleeping。×while dinner → ○during dinner。because of と because も同じ関係。"},
+{id:"r23",m:"rule",t:"many",q:"<b>前置詞にも接続詞にもなる</b>語をすべて選べ",
+ c:["after","before","since","until","during","although"],a:[0,1,2,3],
+ e:"during は前置詞専用、although は接続詞専用。他は後ろの形で決まる。"},
+{id:"r24",m:"rule",q:"接続詞の直後に来るのは？",
+ c:["主語＋動詞（文）","名詞だけ","動詞の原形","動名詞"],a:0,
+ e:"if / when / because / although / while など。Unit 1 の④の基本ルール。"},
+
+/* ---------- 法則編：抽象名詞の熟語化 ---------- */
+{id:"r25",m:"rule",p:"of ＋ 抽象名詞",q:"このカタマリは何と同じ働きをする？",
+ c:["形容詞","副詞","動詞","接続詞"],a:0,
+ e:"of great <b>importance</b> ＝ very important / of <b>use</b> ＝ useful / of <b>value</b> ＝ valuable"},
+{id:"r26",m:"rule",p:"with ＋ 抽象名詞",q:"このカタマリは何と同じ働きをする？",
+ c:["副詞","形容詞","名詞","前置詞"],a:0,
+ e:"with <b>accuracy</b> ＝ accurately / with <b>care</b> ＝ carefully / with <b>ease</b> ＝ easily"},
+{id:"r27",m:"rule",q:"品詞を決めるとき、最も信頼できる手がかりは？",
+ c:["空所の前後の形（位置）と語尾","日本語訳の意味","語の長さ","文の話題"],a:0,
+ e:"意味からの推測は外れる。<b>位置ルール＋語尾ルール</b>で機械的に決めるのが最短。"},
+
+/* ---------- 動詞編：原理 ---------- */
+{id:"v01",m:"verb",q:"自動詞と他動詞を分ける基準は？",
+ c:["動詞の直後に前置詞なしで名詞（目的語）を置けるか","日本語訳が「〜を」になるか","動作か状態か","音節の数"],a:0,
+ e:"日本語の助詞は当てにならない。marry her（〜と）, attend the meeting（〜に）はどちらも他動詞。"},
+{id:"v02",m:"verb",q:"受動態にできるのはどちら？",
+ c:["他動詞のみ","自動詞のみ","両方","どちらもできない"],a:0,
+ e:"目的語を主語に持ち上げる操作なので、目的語のない自動詞は不可。×I was run to the station."},
+{id:"v03",m:"verb",q:"「be equipped <b>with</b>」のように受動態に前置詞が残るのはなぜ？",
+ c:["能動態のときからその前置詞が付いていたから","受動態にすると必ず前置詞が要るから","by の代わりだから","他動詞だから"],a:0,
+ e:"equip A <b>with</b> B → A be equipped <b>with</b> B。include A <b>in</b> B → A be included <b>in</b> B。受動態が生んだ前置詞ではない。"},
+{id:"v04",m:"verb",q:"能動態か受動態かを決める判断材料は？",
+ c:["動詞の後ろに目的語があるか","主語が国や物かどうか","時制","文の長さ"],a:0,
+ e:"India <b>proclaimed</b> its independence. は目的語があるので能動態。「主語だから受動態」は誤り。"},
+
+/* ---------- 動詞編：③リスト（前置詞が必要な自動詞） ---------- */
+{id:"v05",m:"verb",t:"many",q:"後ろに<b>前置詞が必要</b>な動詞をすべて選べ",
+ c:["belong","listen","object","reply","discuss","attend"],a:[0,1,2,3],
+ e:"belong <b>to</b> / listen <b>to</b> / object <b>to</b> / reply <b>to</b>。discuss と attend は他動詞で前置詞不要。"},
+{id:"v06",m:"verb",p:"belong (&nbsp;&nbsp;&nbsp;&nbsp;) the club",q:"空所に入る前置詞は？",
+ c:["to","in","with","なし（不要）"],a:0,e:"belong <b>to</b> A＝Aに所属する。自動詞なので to 必須。"},
+{id:"v07",m:"verb",p:"graduate (&nbsp;&nbsp;&nbsp;&nbsp;) college",q:"空所に入る前置詞は？",
+ c:["from","to","at","なし（不要）"],a:0,e:"graduate <b>from</b> A。日本語は「大学<b>を</b>卒業」でも from が必要。"},
+{id:"v08",m:"verb",p:"apologize (&nbsp;&nbsp;&nbsp;&nbsp;) my teacher",q:"「人」に謝るときの前置詞は？",
+ c:["to","for","with","なし（不要）"],a:0,e:"<b>人には to、行為には for</b>。apologize <b>to</b> you <b>for</b> the delay の順で両方使える。"},
+{id:"v09",m:"verb",p:"apologize (&nbsp;&nbsp;&nbsp;&nbsp;) being late",q:"「行為」を謝るときの前置詞は？",
+ c:["for","to","of","なし（不要）"],a:0,e:"apologize <b>for</b> ＋（謝る内容）。後ろは名詞か動名詞。"},
+{id:"v10",m:"verb",p:"reply (&nbsp;&nbsp;&nbsp;&nbsp;) the email",q:"空所に入る前置詞は？",
+ c:["to","for","on","なし（不要）"],a:0,e:"reply <b>to</b> A。同じ文の open は他動詞で前置詞不要 → open or reply <b>to</b> email messages"},
+{id:"v11",m:"verb",p:"object (&nbsp;&nbsp;&nbsp;&nbsp;) the plan",q:"空所に入る前置詞は？",
+ c:["to","against","for","なし（不要）"],a:0,e:"object <b>to</b> A＝Aに反対する。to の後ろが動詞なら -ing（object to being treated…）。"},
+
+/* ---------- 動詞編：④リスト（前置詞不要の他動詞） ---------- */
+{id:"v12",m:"verb",t:"many",q:"後ろに<b>前置詞が不要</b>な動詞をすべて選べ",
+ c:["discuss","attend","marry","reach","arrive","object"],a:[0,1,2,3],
+ e:"他動詞。×discuss about ×attend at ×marry with ×reach to。arrive と object は前置詞が必要。"},
+{id:"v13",m:"verb",p:"discuss (&nbsp;&nbsp;&nbsp;&nbsp;) the plan",q:"空所に入るのは？",
+ c:["なし（不要）","about","on","with"],a:0,e:"discuss は他動詞。×discuss <s>about</s> the plan"},
+{id:"v14",m:"verb",p:"marry (&nbsp;&nbsp;&nbsp;&nbsp;) a doctor",q:"空所に入るのは？",
+ c:["なし（不要）","with","to","of"],a:0,
+ e:"動作の marry A は前置詞なし。ただし状態は be married <b>to</b> A（〜と結婚している）。"},
+{id:"v15",m:"verb",p:"attend (&nbsp;&nbsp;&nbsp;&nbsp;) the meeting",q:"空所に入るのは？",
+ c:["なし（不要）","at","to","in"],a:0,
+ e:"attend は他動詞。※attend <b>to</b> A は「〜の世話をする」で別の意味。"},
+{id:"v16",m:"verb",p:"resemble (&nbsp;&nbsp;&nbsp;&nbsp;) my sister",q:"空所に入るのは？",
+ c:["なし（不要）","to","with","like"],a:0,e:"resemble は他動詞。日本語「〜<b>に</b>似ている」に引きずられない。"},
+{id:"v17",m:"verb",p:"approach (&nbsp;&nbsp;&nbsp;&nbsp;) Okinawa",q:"空所に入るのは？",
+ c:["なし（不要）","to","at","toward"],a:0,e:"approach は他動詞。A typhoon is approaching Okinawa."},
+{id:"v18",m:"verb",q:"「到着する」3つの形として正しい組み合わせは？",
+ c:["arrive at/in A ・ get to A ・ reach A","arrive to A ・ get A ・ reach to A","arrive A ・ get to A ・ reach to A","arrive in A ・ get A ・ reach to A"],a:0,
+ e:"前置詞が要るのは <b>arrive at/in</b> と <b>get to</b>。<b>reach</b> だけ不要。×arrive to は頻出の誤り。"},
+{id:"v19",m:"verb",p:"arrive (&nbsp;&nbsp;&nbsp;&nbsp;) the airport",q:"空所に入る前置詞は？",
+ c:["at","to","in","on"],a:0,e:"地点なら <b>at</b>、国や都市など広い場所なら <b>in</b>（arrive in Canada）。"},
+{id:"v20",m:"verb",q:"「日本語には多くの英単語が含まれている」を include で書くと？",
+ c:["Japanese includes many English words.","Many English words include Japanese.","Japanese includes in many English words.","Many English words are including Japanese."],a:0,
+ e:"「AがBに含まれる」→ <b>B includes A</b>。受動態なら Many English words <b>are included in</b> Japanese."},
+
+/* ---------- 動詞編：時・場所の前置詞 ---------- */
+{id:"v21",m:"verb",q:"時を表す前置詞の使い分けとして正しいのは？",
+ c:["at＋時刻/一点、on＋日付/曜日、in＋月/年/季節","at＋日付、on＋時刻、in＋曜日","すべて at","すべて in"],a:0,
+ e:"at nightfall（夕暮れに）/ on June 8（6月8日に）/ in June（6月に）。last month などには前置詞を付けない。"},
+{id:"v22",m:"verb",q:"「10年間ずっと」を表すのは？",
+ c:["for ten years","while ten years","since ten years","during ten years"],a:0,
+ e:"<b>for＋期間の長さ</b>、<b>since＋起点</b>。while は接続詞なので後ろに名詞は置けない。"},
+
+/* ---------- 句動詞編：原理 ---------- */
+{id:"p01",m:"phrasal",q:"句動詞とは？",
+ c:["動詞＋副詞/前置詞 で、全体が1つの動詞として働くもの","2語以上の慣用表現すべて","動詞の活用形","名詞を動詞化したもの"],a:0,
+ e:"熟語の一種だが範囲は狭い。ahead of schedule は熟語だが句動詞ではない。"},
+{id:"p02",m:"phrasal",p:"put off ＋ it",q:"目的語が代名詞のとき、正しい語順は？",
+ c:["put it off","put off it","it put off","off put it"],a:0,
+ e:"<b>〈動詞＋副詞〉型の他動詞は、代名詞を必ず間に挟む</b>。make <b>it</b> out / put <b>it</b> off。名詞ならどちらでも可。"},
+{id:"p03",m:"phrasal",p:"look for ＋ it",q:"正しい語順は？",
+ c:["look for it","look it for","for look it","it look for"],a:0,
+ e:"<b>〈動詞＋前置詞〉型は分離できない</b>。副詞は動かせるが前置詞は動かせない、が見分けの核心。"},
+{id:"p04",m:"phrasal",q:"grow up と bring up の違いは？",
+ c:["grow up＝育つ（自動詞）／bring up A＝Aを育てる（他動詞）","逆","どちらも他動詞","どちらも自動詞"],a:0,
+ e:"「育てられた」と受け身にするなら他動詞 → were <b>brought</b> up。×were grown up"},
+
+/* ---------- 句動詞編：日本語→英語（記述） ---------- */
+{id:"p05",m:"phrasal",t:"type",jp:"故障する",ans:["break down"],
+ e:"〈動詞＋副詞〉の<b>自動詞型</b>。目的語を取らない。My car <b>broke down</b> on the way home."},
+{id:"p06",m:"phrasal",t:"type",jp:"姿を見せる、現れる",ans:["show up"],
+ e:"自動詞型。Only five people <b>showed up</b> for the meeting."},
+{id:"p07",m:"phrasal",t:"type",jp:"叫ぶ",ans:["call out"],
+ e:"自動詞型。I <b>called out</b>, but there was no answer."},
+{id:"p08",m:"phrasal",t:"type",jp:"～をさがす",ans:["look for"],
+ e:"〈動詞＋前置詞〉の他動詞型。前置詞型なので分離できない → look for <b>it</b>（×look it for）"},
+{id:"p09",m:"phrasal",t:"type",jp:"～を調査する、詳しく調べる",ans:["look into"],
+ e:"a committee to <b>look into</b> the problem。look for（さがす）との取り違えに注意。"},
+{id:"p10",m:"phrasal",t:"type",jp:"～に目を通す、～を点検する",ans:["look over"],
+ e:"<b>looked over</b> my tax form very carefully。overlook（見落とす）とは別物。"},
+{id:"p11",m:"phrasal",t:"type",jp:"～を扱う、～に対処する",ans:["deal with"],
+ e:"Geology <b>deals with</b> the origin, history, and structure of the earth."},
+{id:"p12",m:"phrasal",t:"type",jp:"～に偶然出会う",ans:["come across"],
+ e:"I <b>came across</b> an interesting book in a bookstore."},
+{id:"p13",m:"phrasal",t:"type",jp:"～から成る",ans:["consist of"],
+ e:"consist <b>of</b>＝～から成る／consist <b>in</b>＝～にある（本質が）。前置詞で意味が変わる。"},
+{id:"p14",m:"phrasal",t:"type",jp:"～を引き起こす、もたらす",ans:["bring about"],
+ e:"〈動詞＋前置詞〉型。The new law <b>brought about</b> big changes."},
+{id:"p15",m:"phrasal",t:"type",jp:"～をあきらめる／～を譲る",ans:["give up"],
+ e:"gave up <b>his seat</b>（譲る）／gave up <b>smoking</b>（やめる）／gave up <b>our house</b>（手放す）"},
+{id:"p16",m:"phrasal",t:"type",jp:"～を判読する、見分ける",ans:["make out"],
+ e:"代名詞は間に挟む → I can't make <b>it</b> out."},
+{id:"p17",m:"phrasal",t:"type",jp:"～を軽蔑する、見下す",ans:["look down on"],
+ e:"〈動詞＋副詞＋前置詞〉型。反対は look up to ～（尊敬する）。"},
+{id:"p18",m:"phrasal",t:"type",jp:"～を尊敬する",ans:["look up to"],
+ e:"look down on ～（見下す）の反対。I <b>look up to</b> my grandfather."},
+{id:"p19",m:"phrasal",t:"type",jp:"～に耐える、我慢する",ans:["put up with"],
+ e:"3語で1つの他動詞。I can <b>no longer put up with</b> her rude behavior."},
+{id:"p20",m:"phrasal",t:"type",jp:"～のところへ行く、～に近づく",ans:["go up to"],
+ e:"Jack <b>went up to</b> the window and bought some stamps.（and bought と並列で過去形）"},
+{id:"p21",m:"phrasal",t:"type",jp:"～を利用する（好機などを）",ans:["take advantage of"],
+ e:"He <b>took advantage of</b> the good weather to do the laundry."},
+{id:"p22",m:"phrasal",t:"type",jp:"～を十分に活用する",ans:["make good use of"],
+ e:"use は<b>名詞</b>。主語にするなら <b>Making</b> good use of … is important."},
+{id:"p23",m:"phrasal",t:"type",jp:"～に引っ越す、～に入居する",ans:["move into"],
+ e:"move <b>to</b>＋地名（Boston へ）／move <b>into</b>＋建物（新しいビルへ）。"},
+{id:"p24",m:"phrasal",t:"type",jp:"～を育てる（人を）",ans:["bring up"],
+ e:"他動詞なので受動態にできる → were <b>brought up</b> as Americans。grow up（育つ）は自動詞。"},
+{id:"p25",m:"phrasal",t:"type",jp:"～するふりをする",ans:["pretend to","pretend to do"],
+ e:"否定は not を to の直前に → pretended <b>not to</b> notice（気づかないふりをした）。"},
+{id:"p31",m:"phrasal",t:"type",jp:"～を延期する",ans:["put off"],
+ e:"受動態は be put off。If it rains, the game will <b>be put off</b>."},
+{id:"p32",m:"phrasal",t:"type",jp:"～を脱ぐ",ans:["take off"],
+ e:"I <b>took off</b> my dirty clothes.（自動詞なら「離陸する」）"},
+{id:"p33",m:"phrasal",t:"type",jp:"～に興味がある",ans:["be interested in","interested in"],
+ e:"前置詞 in の後ろは動名詞 → be interested in <b>supporting</b> the homeless"},
+{id:"p34",m:"phrasal",t:"type",jp:"～のおかげで",ans:["thanks to"],
+ e:"<b>Thanks to</b> the scholarship, I was able to finish college. 皮肉で「～のせいで」にも使う。"},
+{id:"p35",m:"phrasal",t:"type",jp:"予定より早く",ans:["ahead of schedule"],
+ e:"差の量は前に置く → one week <b>ahead of schedule</b>。逆は behind schedule。"},
+{id:"p26",m:"phrasal",q:"「もはや〜ない」を表すのは？",
+ c:["no longer","not long","longer than","not so long"],a:0,
+ e:"時間の長短ではない。I can <b>no longer</b> stand it. ＝ I can't stand it <b>any longer</b>."},
+{id:"p27",m:"phrasal",q:"another の意味は？",
+ c:["また別の、もう一つの","ほとんどの","すべての","いくつかの"],a:0,
+ e:"an ＋ other。<b>another day</b>＝また一日。「ほとんどの日」は most days で別語。"},
+{id:"p28",m:"phrasal",q:"so ... that ~ 構文の意味は？",
+ c:["とても…なので~だ","~するには…すぎる","…だが~だ","…する限り~だ"],a:0,
+ e:"The handwriting is <b>so</b> poor <b>(that)</b> I can't make it out. that はよく省略される。"},
+{id:"p29",m:"phrasal",q:"「Aが～の状態で」を表す付帯状況の形は？",
+ c:["with ＋ A ＋ 状態を表す語句","by ＋ A ＋ 状態","for ＋ A ＋ 状態","of ＋ A ＋ 状態"],a:0,
+ e:"<b>with your hands in your pockets</b>（手をポケットに入れたまま）/ with his legs crossed"},
+{id:"p30",m:"phrasal",q:"条件を表す if 節の中で、未来のことはどう表す？",
+ c:["現在形で表す（will は使わない）","will を使う","be going to を使う","過去形で表す"],a:0,
+ e:"○If it <b>rains</b> tomorrow, … ／×If it will rain。時を表す when 節も同じ。"}
+];
+
+const MODES=[
+ {k:"rule",   n:"法則編 ｜ 品詞は位置で決まる", d:"空所の前後の形と語尾から品詞を決める練習。単語ではなく法則を問います。"},
+ {k:"verb",   n:"動詞編 ｜ 自動詞・他動詞", d:"前置詞が要るか要らないか。③④リストと時・場所の前置詞。"},
+ {k:"phrasal",n:"句動詞編 ｜ 意味と形", d:"句動詞・重要表現の単語テスト。分離のルールも含みます。"},
+ {k:"all",    n:"総合ランダム", d:"全範囲からシャッフル。テスト前の総仕上げに。"}
+];
+
+/* ============ 状態 ============ */
+let S={};
+let stats={best:{},weak:[]};
+const app=document.getElementById('app');
+const foot=document.getElementById('foot');
+
+async function loadStats(){
+  try{const r=await window.storage.get('grammar:stats');
+      if(r&&r.value) stats=JSON.parse(r.value);}catch(e){}
+  render();
+}
+async function saveStats(){
+  try{await window.storage.set('grammar:stats',JSON.stringify(stats));}catch(e){}
+}
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const byId=id=>BANK.find(x=>x.id===id);
+const norm=t=>String(t).toLowerCase().replace(/[^a-z ]/g,' ')
+  .replace(/\b(a|an|the|sth|something|sb|someone|do|one|oneself)\b/g,' ')
+  .replace(/\s+/g,' ').trim();
+
+/* ============ 画面 ============ */
+function render(){
+  const weakN=stats.weak.length;
+  app.innerHTML=`
+    <div class="menu">
+      ${MODES.map(m=>{
+        const n=m.k==='all'?BANK.length:BANK.filter(q=>q.m===m.k).length;
+        const b=stats.best[m.k];
+        return `<button class="card" data-mode="${m.k}">
+          <h2>${m.n}</h2><p>${m.d}</p>
+          <span class="meta"><span class="pill">${n} 問</span>
+          ${b!=null?`<span>自己最高 ${b}%</span>`:`<span>未挑戦</span>`}</span>
+        </button>`;}).join('')}
+      ${weakN?`<button class="card" data-mode="weak">
+        <h2>苦手だけ復習</h2><p>これまでに間違えた問題だけを出題します。</p>
+        <span class="meta"><span class="pill hot">${weakN} 問</span></span></button>`:''}
+    </div>`;
+  foot.innerHTML=`出典：ワーク Unit 1–3 の GRAMMAR AND USAGE TO REMEMBER${weakN?` ／ <a href="#" id="clr" style="color:inherit">記録を消す</a>`:''}`;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
+  const c=document.getElementById('clr');
+  if(c)c.onclick=e=>{e.preventDefault();stats={best:{},weak:[]};saveStats();render();};
+}
+
+function start(mode){
+  let list = mode==='all' ? BANK.slice()
+           : mode==='weak' ? stats.weak.map(byId).filter(Boolean)
+           : BANK.filter(q=>q.m===mode);
+  S={mode,qs:shuffle(list),i:0,ok:0,miss:[],sel:null,multi:[],done:false};
+  quiz();
+}
+
+function quiz(){
+  const q=S.qs[S.i], multi=q.t==='many', typed=q.t==='type';
+  const ord=typed?[]:shuffle(q.c.map((_,i)=>i));
+  const nw=typed?q.ans[0].split(' ').length:0;
+  app.innerHTML=`
+    <div class="qbar">
+      <span>${String(S.i+1).padStart(2,'0')} / ${String(S.qs.length).padStart(2,'0')}</span>
+      <span class="track"><span class="fill" style="width:${S.i/S.qs.length*100}%"></span></span>
+      <span>正答 ${S.ok}</span>
+    </div>
+    ${typed?`<div class="strip jp"><span class="lbl">Meaning</span>${q.jp}</div>`
+      :q.p?`<div class="strip"><span class="lbl">Pattern</span>${q.p.replace(/\((&nbsp;)+\)/,'<span class="slot blank" id="slot"></span>')}</div>`:''}
+    <p class="qtext">${typed?'この意味を表す英語を書きなさい。':q.q}</p>
+    ${typed?`<p class="hint">${nw} 語（記号や「～」は不要）</p>`:''}
+    ${multi?`<p class="hint">当てはまるものを<b>すべて</b>選んでから「答え合わせ」を押してください。</p>`:''}
+    ${typed?`<input class="tinput" id="ans" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="英語で入力">`
+      :`<div class="opts" id="opts">
+      ${ord.map((n,d)=>`<button class="opt" data-n="${n}">
+        <span class="key">${multi?'':d+1}</span><span class="${/^[A-Za-z(]/.test(q.c[n])?'en':''}">${q.c[n]}</span></button>`).join('')}
+    </div>`}
+    <div id="fb"></div>
+    <div class="row" id="row">
+      ${(multi||typed)?`<button class="btn" id="check" ${typed?'':'disabled'}>答え合わせ</button>`:''}
+      <button class="btn ghost" id="quit">やめる</button>
+    </div>`;
+
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.n;
+    if(multi){
+      b.classList.toggle('sel');
+      S.multi=[...document.querySelectorAll('.opt.sel')].map(x=>+x.dataset.n);
+      document.getElementById('check').disabled=!S.multi.length;
+    }else judge([n]);
+  });
+  const ck=document.getElementById('check');
+  if(ck)ck.onclick=()=>{ typed?judgeType():judge(S.multi); };
+  document.getElementById('quit').onclick=render;
+
+  if(typed){
+    const inp=document.getElementById('ans');
+    inp.focus();
+    inp.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault(); S.done?next():judgeType();} };
+  }
+
+  document.onkeydown=e=>{
+    if(S.done && (e.key==='Enter'||e.key===' ')){
+      if(e.target && e.target.tagName==='INPUT') return;
+      e.preventDefault();next();return;
+    }
+    if(!S.done && !multi && !typed && /^[1-9]$/.test(e.key)){
+      const b=document.querySelectorAll('.opt')[+e.key-1]; if(b)b.click();
+    }
+  };
+}
+
+function judge(picked){
+  const q=S.qs[S.i], multi=q.t==='many';
+  const ans = multi? q.a.slice().sort() : [q.a];
+  const got = picked.slice().sort();
+  const right = ans.length===got.length && ans.every((v,i)=>v===got[i]);
+
+  document.querySelectorAll('.opt').forEach(b=>{
+    const n=+b.dataset.n; b.disabled=true; b.classList.remove('sel');
+    if(ans.includes(n)) b.classList.add('ok');
+    else if(got.includes(n)) b.classList.add('ng');
+  });
+
+  const slot=document.getElementById('slot');
+  if(slot){
+    slot.classList.remove('blank');
+    slot.classList.add('filled'); if(!right)slot.classList.add('bad');
+    slot.textContent = q.c[got[0]];
+  }
+
+  if(right){ S.ok++; stats.weak=stats.weak.filter(x=>x!==q.id); }
+  else{
+    S.miss.push({id:q.id,q:q.q,p:q.p||'',a:ans.map(i=>q.c[i]).join(' ／ '),e:q.e});
+    if(!stats.weak.includes(q.id)) stats.weak.push(q.id);
+  }
+
+  const wrongTxt = got.map(i=>q.c[i]).join(' ／ ');
+  const rightTxt = ans.map(i=>q.c[i]).join(' ／ ');
+  document.getElementById('fb').innerHTML=`
+    <div class="fb">
+      <div class="verdict ${right?'ok':'ng'}"><span class="mark">${right?'○':'×'}</span>${right?'正解':'不正解'}</div>
+      ${right?'':`<p class="correction"><s>${wrongTxt}</s> → <b>${rightTxt}</b></p>`}
+      <p class="exp">${q.e}</p>
+    </div>`;
+  const ck=document.getElementById('check'); if(ck)ck.remove();
+  const btn=document.createElement('button');
+  btn.className='btn'; btn.id='next';
+  btn.textContent = S.i+1<S.qs.length ? '次の問題 →' : '結果を見る →';
+  document.getElementById('row').prepend(btn);
+  btn.onclick=next; btn.focus();
+  S.done=true;
+}
+
+function judgeType(){
+  const q=S.qs[S.i], inp=document.getElementById('ans');
+  const raw=inp.value.trim();
+  const right=q.ans.some(a=>norm(a)===norm(raw)) && norm(raw)!=='';
+  inp.disabled=true; inp.classList.add(right?'ok':'ng');
+  if(right){ S.ok++; stats.weak=stats.weak.filter(x=>x!==q.id); }
+  else{
+    S.miss.push({id:q.id,q:q.jp,p:'',a:q.ans[0],e:q.e});
+    if(!stats.weak.includes(q.id)) stats.weak.push(q.id);
+  }
+  document.getElementById('fb').innerHTML=`
+    <div class="fb">
+      <div class="verdict ${right?'ok':'ng'}"><span class="mark">${right?'○':'×'}</span>${right?'正解':'不正解'}</div>
+      ${right?'':`<p class="correction"><s>${raw?raw.replace(/</g,'&lt;'):'（無回答）'}</s> → <b>${q.ans[0]}</b></p>`}
+      <p class="exp">${q.e}</p>
+    </div>`;
+  const ck=document.getElementById('check'); if(ck)ck.remove();
+  const btn=document.createElement('button');
+  btn.className='btn'; btn.id='next';
+  btn.textContent = S.i+1<S.qs.length ? '次の問題 →' : '結果を見る →';
+  document.getElementById('row').prepend(btn);
+  btn.onclick=next; btn.focus();
+  S.done=true;
+}
+
+function next(){
+  S.done=false;
+  if(S.i+1<S.qs.length){S.i++;S.multi=[];quiz();}
+  else result();
+}
+
+function result(){
+  const pct=Math.round(S.ok/S.qs.length*100);
+  if(S.mode!=='weak'){
+    const b=stats.best[S.mode];
+    if(b==null||pct>b) stats.best[S.mode]=pct;
+  }
+  saveStats();
+  const line = pct===100?'全問正解。この範囲は仕上がっています。'
+             : pct>=80?'あと少し。間違えた法則だけ復習すれば十分です。'
+             : pct>=60?'半分以上は取れています。誤答の解説をもう一度読んでください。'
+             : '位置ルールと語尾ルールから確認し直しましょう。';
+  document.onkeydown=null;
+  app.innerHTML=`
+    <p class="score">${pct}<small>%</small></p>
+    <p class="verdictline">${S.ok} / ${S.qs.length} 問正解 ｜ ${line}</p>
+    ${S.miss.length?`<div class="missed"><h3>間違えた問題</h3>
+      ${S.miss.map(m=>`<div class="miss">
+        ${m.p?`<div style="font-family:var(--fen);color:var(--ink-soft);margin-bottom:2px">${m.p.replace(/&nbsp;/g,' ')}</div>`:''}
+        <div class="qq">${m.q}</div>
+        <div class="aa">${m.a}</div>
+        <div style="margin-top:5px;color:var(--ink-soft)">${m.e}</div>
+      </div>`).join('')}</div>`:''}
+    <div class="row">
+      ${S.miss.length?`<button class="btn" id="again">間違えた ${S.miss.length} 問をやり直す</button>`:''}
+      <button class="btn ghost" id="home">メニューへ</button>
+    </div>`;
+  const a=document.getElementById('again');
+  if(a)a.onclick=()=>{
+    S={mode:S.mode,qs:shuffle(S.miss.map(m=>byId(m.id)).filter(Boolean)),
+       i:0,ok:0,miss:[],multi:[],done:false};
+    quiz();
+  };
+  document.getElementById('home').onclick=render;
+}
+
+loadStats();
+</script>
